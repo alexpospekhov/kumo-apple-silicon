@@ -21,18 +21,15 @@ thumbnail: https://huggingface.co/alexpospekhov/Kumo-Anomaly-Apple-Silicon-ANE/r
 # Kumo-Anomaly on Apple Silicon (Core AI)
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/kumo-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-kumo-on-apple-neural-engine-6b1e41427e2c851c14d978ee">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/kumo-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-kumo-on-apple-neural-engine-6b1e41427e2c851c14d978ee">Collection</a> |
   <a href="https://huggingface.co/nvidia/Kumo-Anomaly">Base Model</a> |
-  <a href="https://huggingface.co/papers/2610.12754">Paper (arXiv:2610.12754)</a>
+  <a href="https://huggingface.co/papers/2610.12754">Paper</a>
 </p>
 
 Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly), a 2.44M parameter diff_TSDiffuser time-series anomaly diffusion model over 1x40x100 windows. Runs 100% on the 16-core Apple Neural Engine with 0% GPU usage at 50.13 ms median per denoiser step, executing 2.26x faster than the M3 Max 40-core GPU in FP16 and 2.07x faster than GPU FP32.
 
 <img src="./assets/showcase-kumo-anomaly-milton-ane.png" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on real NOAA Buoy 42036" />
-
-<img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
-<img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 
 ## What changed during porting
 
@@ -79,7 +76,7 @@ Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. St
 
 - Leaving integer `nn.Embedding` lookup ops inside the ANE graph caused runtime load failure (`AIModelError 1`); pre-gathering float step embeddings on the host resolved the failure.
 - Input window shape is static at 1x40x100; longer series must be windowed on the host.
-- Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages with SHA256SUMS verification.
 
 ## Credits and license
 

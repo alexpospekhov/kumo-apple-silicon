@@ -1,16 +1,10 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="NVIDIA Kumo on Apple Neural Engine: Kumo-Forecast 1.2 and Kumo-Anomaly at 100% ANE and 0% GPU">
-  </picture>
-</p>
+# NVIDIA Kumo on Apple Neural Engine
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Apple_Silicon-M3_Max_h15c_ANE-000000?style=flat&logo=apple&logoColor=white" alt="Apple Silicon M3 Max h15c ANE">
-  <img src="https://img.shields.io/badge/runtime-Core_AI_1.0_GA_ANE-1a7f37?style=flat" alt="Core AI 1.0 GA ANE">
-  <img src="https://img.shields.io/badge/weights-zero_CUDA_%C2%B7_zero_pickle-0969da?style=flat" alt="Zero CUDA and zero pickle">
-  <a href="https://huggingface.co/alexpospekhov"><img src="https://img.shields.io/badge/Hugging_Face-2_Kumo_ANE_Ports-ffd21e?style=flat&logo=huggingface&logoColor=000" alt="Hugging Face Kumo Ports"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
+  <img src="https://img.shields.io/badge/target-Apple%20Neural%20Engine%20(0%25%20GPU)-1A7F37?style=flat-square" alt="Target: Apple Neural Engine">
+  <img src="https://img.shields.io/badge/platform-Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="Apple Silicon">
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-kumo-on-apple-neural-engine-6b1e41427e2c851c14d978ee"><img src="https://img.shields.io/badge/Hugging%20Face-Kumo%20Collection-F59E0B?style=flat-square" alt="Hugging Face Kumo Collection"></a>
 </p>
 
 <p align="center">
@@ -22,11 +16,17 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-# NVIDIA Kumo on Apple Neural Engine
+---
 
-Native Apple Neural Engine ports of NVIDIA's two multivariate time-series foundation models: Kumo-Forecast 1.2 and Kumo-Anomaly. Both compiled Core AI 1.0 GA bundles execute 100% on the 16-core Apple Neural Engine with 0% Metal GPU contention, zero CUDA extensions, and zero pickle weight files.
+Static Apple Core AI 1.0 GA ports of NVIDIA's two multivariate time-series foundation models, Kumo-Forecast 1.2 and Kumo-Anomaly. Removing data-dependent control flow, `aten.unfold`, and in-graph integer embedding lookups puts both models 100% on the 16-core Apple Neural Engine with 0% Metal GPU contention, alongside paired FP32 Metal GPU parity bundles (1.0000000 cosine, 115.2 to 119.0 dB SNR).
 
-Every build was verified against upstream PyTorch FP32 references with independent IEEE-754 float64 cosine similarity and SNR checks, then validated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry offshore West Tampa during Hurricane Milton. Each package also includes an FP32 Metal GPU oracle bundle hitting 1.0000000 cosine and 115.2 to 119.0 dB SNR.
+Both models were validated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry offshore West Tampa during Hurricane Milton, matching upstream PyTorch FP32 on every forecasted horizon and anomaly score step.
+
+<p align="center">
+  <img src="./assets/showcase-kumo-anomaly-milton-ane.png" width="100%" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on NOAA Buoy 42036">
+</p>
+
+*Unsupervised Kumo-Anomaly diffusion score on real NOAA Buoy 42036 telemetry (192 DPM-Solver++ steps on 100% ANE, 0.999999 cosine vs PyTorch FP32), peaking at 0.8105 on the exact hour of Hurricane Milton's 998.8 hPa minimum pressure.*
 
 ## Models
 
@@ -89,11 +89,7 @@ On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Ap
 
 ### Zero-shot diffusion anomaly detection: Kumo-Anomaly (100% ANE)
 
-Kumo-Anomaly executes 192 sequential DPM-Solver++ denoiser steps on 100% ANE (1 fused ANE region, 49.86 ms p10 per step), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 4.90 m waves at peak hour; storm wave peak 5.48 m one hour later) before recovering to 0.38.
-
-<p align="center">
-  <img src="./assets/showcase-kumo-anomaly-milton-ane.png" width="100%" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on NOAA Buoy 42036">
-</p>
+In the Hurricane Milton run shown at the top, Kumo-Anomaly executes 192 sequential DPM-Solver++ denoiser steps on 100% ANE (1 fused ANE region, 49.86 ms p10 per step), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 4.90 m waves at peak hour; storm wave peak 5.48 m one hour later) before recovering to 0.38.
 
 ## Porting techniques
 
