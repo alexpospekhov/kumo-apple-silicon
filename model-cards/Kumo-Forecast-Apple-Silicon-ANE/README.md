@@ -26,7 +26,7 @@ Native Apple Core AI conversion of [nvidia/Kumo-Forecast](https://huggingface.co
 ## What changed during porting
 
 1. Replaced data-dependent branching inside cross_channel_attn with a branchless masked formulation so `torch.export` traces cleanly without GuardOnDataDependentSymNode errors.
-2. Replaced aten.unfold patch slicing with an exact static reshape and moved obs_attn_bias precomputation to the host at 0.05 ms, matching the upstream PyTorch model to 1.91e-6 max absolute error.
+2. Replaced aten.unfold patch slicing with an exact static reshape and moved obs_attn_bias precomputation to the host; the exported FP32 GPU bundle matches upstream PyTorch at 118.97 dB SNR (3.21e-7 MAE).
 3. Compiled four ahead-of-time Core AI variants via coreai-build 3610.5.4: ANE FP16 in 1 fused ANE region, GPU FP16, GPU FP32, and GPU LUT8 at half the disk footprint.
 
 ## Measured benchmarks on M3 Max
@@ -40,7 +40,7 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) for
 | Core AI GPU FP32 | 1,252.7 | 12.21 | 1.000000 | 118.97 |
 | Core AI GPU LUT8 | 317.8 | 54.78 | 0.999954 | 40.25 |
 
-Best-case p10 latency is 21.28 ms on 100% ANE with 0 B swap, 11.51 ms on GPU FP16 with 6.2 MB IOAccelerator, and 11.57 ms on GPU FP32 with 9.4 MB IOAccelerator. On continuous real NOAA Buoy 42036 telemetry offshore West Tampa during Hurricane Milton, ANE FP16 finishes in 18.5 to 20.8 ms at 1.000000 cosine and 103.4 to 105.7 dB SNR vs PyTorch FP32, with 1.74 hPa diurnal pressure MAE vs real buoy ground truth.
+Best-case p10 latency is 21.28 ms on 100% ANE with 0 B swap, 11.51 ms on GPU FP16 with 6.2 MB IOAccelerator, and 11.57 ms on GPU FP32 with 9.4 MB IOAccelerator. On continuous real NOAA Buoy 42036 telemetry offshore West Tampa during Hurricane Milton, ANE FP16 finishes in 18.5 to 20.8 ms at 1.000000 cosine and 103.4 to 105.7 dB SNR vs PyTorch FP32, with 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE vs real buoy ground truth.
 
 <img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 <img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
@@ -69,7 +69,7 @@ async def forecast(x_norm_f16, channel_mask_f16, d_bias_f16):
     return next(iter(out.values())).numpy()
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [kumo-apple-silicon](https://github.com/alexpospekhov/kumo-apple-silicon).
+Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. Standalone runners, benchmarks, and sibling ports live in [kumo-apple-silicon](https://github.com/alexpospekhov/kumo-apple-silicon).
 
 ## Limitations and what failed
 

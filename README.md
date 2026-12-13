@@ -26,7 +26,7 @@
 
 Native Apple Neural Engine ports of NVIDIA's two multivariate time-series foundation models: Kumo-Forecast 1.2 and Kumo-Anomaly. Both compiled Core AI 1.0 GA bundles execute 100% on the 16-core Apple Neural Engine with 0% Metal GPU contention, zero CUDA extensions, and zero pickle weight files.
 
-Every build was verified against upstream PyTorch FP32 references with independent IEEE-754 float64 cosine similarity and SNR checks, then validated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry offshore West Tampa during Category 5 Hurricane Milton. Each package also includes an FP32 Metal GPU oracle bundle hitting 1.0000000 cosine and 115.2 to 119.0 dB SNR.
+Every build was verified against upstream PyTorch FP32 references with independent IEEE-754 float64 cosine similarity and SNR checks, then validated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry offshore West Tampa during Hurricane Milton. Each package also includes an FP32 Metal GPU oracle bundle hitting 1.0000000 cosine and 115.2 to 119.0 dB SNR.
 
 ## Models
 
@@ -73,15 +73,15 @@ USE_OS_COREAI=1 python3 ./examples/run_coreai_model.py \
   --compute ane
 ```
 
-Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with `coreai-core` 1.0.0 (`USE_OS_COREAI=1`). Precompiled `.h15c.aimodelc` bundles target macOS 27.3+.
+Prerequisites: Apple Silicon Mac tested on M3 Max 48 GB under macOS 27.3 RC, Python 3.12 with `coreai-core` 1.0.0 (`USE_OS_COREAI=1`). Precompiled `.h15c.aimodelc` bundles target M3 Max (h15c) on macOS 27.3+.
 
-## Live hurricane Milton buoy outputs
+## Live Hurricane Milton buoy outputs
 
-Both Kumo models were evaluated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry (West Tampa Offshore, Florida, zero sensor outage) during Hurricane Milton, comparing every Apple Neural Engine output directly against upstream PyTorch FP32 and measured buoy ground truth.
+Both Kumo models were evaluated end-to-end on continuous 7-channel NOAA NDBC Buoy 42036 telemetry (West Tampa Offshore, Florida, zero sensor outage) during Hurricane Milton, comparing every Apple Neural Engine output against upstream PyTorch FP32 and measured buoy ground truth.
 
 ### 24-hour multivariate telemetry forecast: Kumo-Forecast 1.2 (100% ANE)
 
-Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Apple Neural Engine, matching PyTorch FP32 at 1.000000 cosine and 103.4 to 105.7 dB SNR across all channels while holding 1.74 hPa diurnal barometric pressure MAE against real buoy measurements.
+On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Apple Neural Engine, matching PyTorch FP32 at 1.000000 cosine and 103.4 to 105.7 dB SNR across all channels while holding 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE against real buoy measurements.
 
 <p align="center">
   <img src="./assets/showcase-kumo-forecast-milton-ane.png" width="100%" alt="Live Kumo-Forecast 1.2.0 Core AI FP16 ANE 24-hour forecast on real NOAA Buoy 42036 Hurricane Milton telemetry vs PyTorch FP32">
@@ -89,7 +89,7 @@ Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Apple Neural Engine, matching 
 
 ### Zero-shot diffusion anomaly detection: Kumo-Anomaly (100% ANE)
 
-Kumo-Anomaly executes 192 DPM-Solver++ steps on 100% ANE (1 fused ANE region, 49.86 ms p10), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores peak cleanly on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 5.48 m waves, score 0.8105) before recovering to baseline (0.38).
+Kumo-Anomaly executes 192 DPM-Solver++ steps on 100% ANE (1 fused ANE region, 49.86 ms p10), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
 
 <p align="center">
   <img src="./assets/showcase-kumo-anomaly-milton-ane.png" width="100%" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on NOAA Buoy 42036">
@@ -104,7 +104,7 @@ Kumo-Anomaly executes 192 DPM-Solver++ steps on 100% ANE (1 fused ANE region, 49
 ## What failed
 
 - Core AI 8-bit weight palettization on ANE: both per-tensor and grouped-channel (group size 32) LUT8 shrink intermediate Kumo-Forecast `.aimodel` size to 313 to 318 MB, but offline ANE compilation fails (`aneCompileStatus=1`) under `coreai-build 3610.5.4`. GPU LUT8 compiles at 317.8 MB, yet software dequantization slows median latency 4.6x from 11.9 ms to 54.8 ms.
-- Core ML 9 export of Kumo-Forecast: conversion fails on an unsupported FX alias node; Core AI 1.0 GA traces the static branchless graph directly.
+- Core ML 9 export of Kumo-Forecast: conversion fails on an unsupported FX alias node; Core AI 1.0 GA traces the static branchless graph cleanly.
 - In-graph integer embedding lookups on Kumo-Anomaly: leaving `nn.Embedding` inside the ANE graph caused `AIModelError 1` at load time until pre-gathered as float inputs on the host.
 
 ## Licenses

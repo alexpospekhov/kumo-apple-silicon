@@ -29,7 +29,7 @@ Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/
 ## What changed during porting
 
 1. Pre-gathered float diffusion-step and masking-strategy embeddings outside the compiled graph so the ANE graph contains zero integer lookup ops, avoiding load error AIModelError 1.
-2. Preserved exact activation ordering by placing ReLU after norm_after_proj1, verifying 0.00e+00 max absolute error on CPU before export.
+2. Preserved exact activation ordering by placing ReLU after norm_after_proj1, matching upstream PyTorch at 115.19 dB SNR (1.60e-6 MAE) in the FP32 GPU bundle.
 3. Compiled ahead-of-time via coreai-build 3610.5.4 for Apple Neural Engine FP16 and Metal GPU FP16 and FP32 targets.
 
 ## Measured benchmarks on M3 Max
@@ -42,7 +42,7 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) acr
 | Core AI GPU FP16 | 4.83 | 113.27 | 0.999992 | 48.03 |
 | Core AI GPU FP32 | 9.44 | 103.98 | 1.000000 | 115.19 |
 
-The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms, 64 KB IOAccelerator, and 0 B swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, peaking on the exact hour of minimum pressure at 2024-10-09 22:00 UTC before recovering cleanly to baseline.
+The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms, 64 KB IOAccelerator, and 0 B swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, rising from a 0.42 baseline to a 0.8105 peak on 2024-10-09 22:00 UTC (998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
 
 ## Quickstart
 
@@ -65,7 +65,7 @@ async def run():
 asyncio.run(run())
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [kumo-apple-silicon](https://github.com/alexpospekhov/kumo-apple-silicon).
+Run with USE_OS_COREAI=1 on M3 Max (h15c, macOS 27.3+) and coreai-core 1.0.0. Standalone runners, benchmarks, and sibling ports live in [kumo-apple-silicon](https://github.com/alexpospekhov/kumo-apple-silicon).
 
 ## Limitations and what failed
 
