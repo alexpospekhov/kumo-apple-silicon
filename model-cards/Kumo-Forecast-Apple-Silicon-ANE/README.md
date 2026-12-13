@@ -23,8 +23,7 @@ thumbnail: https://huggingface.co/alexpospekhov/Kumo-Forecast-Apple-Silicon-ANE/
 <p align="center">
   <a href="https://github.com/alexpospekhov/kumo-apple-silicon">GitHub Code &amp; Scripts</a> |
   <a href="https://huggingface.co/collections/alexpospekhov/nvidia-kumo-on-apple-neural-engine-6b1e41427e2c851c14d978ee">HF Collection</a> |
-  <a href="https://huggingface.co/nvidia/Kumo-Forecast">Base Model</a> |
-  <a href="https://huggingface.co/papers/2402.03885">Paper (arXiv:2402.03885)</a>
+  <a href="https://huggingface.co/nvidia/Kumo-Forecast">Base Model</a>
 </p>
 
 Native Apple Core AI conversion of [nvidia/Kumo-Forecast](https://huggingface.co/nvidia/Kumo-Forecast) v1.2.0, a 313.38M parameter 24-layer T5 BackboneLFPlusCRS multivariate time-series forecaster with missingness-aware cross-channel attention. Runs at 44 forecasts/s on 100% Apple Neural Engine with 0% GPU usage, or 84 forecasts/s on M3 Max Metal GPU with zero swap.
