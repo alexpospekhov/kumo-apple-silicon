@@ -32,12 +32,12 @@ Every build was verified against upstream PyTorch FP32 references with independe
 
 All measurements were recorded synchronously on one MacBook Pro (Mac15,9, Apple M3 Max, 16-core h15c ANE, 40-core GPU, 48 GB unified memory) running macOS 27.3 RC and Core AI 1.0 GA (build 3610.5.4).
 
-| Model | Target runtime | Size (MB) | Median (ms) | FP64 cosine |
+| Model | Target runtime | Size (MB) | Median / step | FP64 cosine |
 | --- | --- | ---: | ---: | ---: |
-| [Kumo-Forecast 1.2](./model-cards/Kumo-Forecast-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 627.5 | 22.7 | 0.999995 |
-| [Kumo-Anomaly](./model-cards/Kumo-Anomaly-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 6.0 | 50.1 | 0.999906 |
+| [Kumo-Forecast 1.2](./model-cards/Kumo-Forecast-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 627.5 | 22.7 ms | 0.999995 |
+| [Kumo-Anomaly](./model-cards/Kumo-Anomaly-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 6.0 | 50.1 ms/step | 0.999906 |
 
-Static tensor scopes: 1x7x96 multivariate context to 1x7x24 forecast horizon for Kumo-Forecast 1.2 (44 forecasts/s on ANE, 0 B swap; 84 forecasts/s at 11.9 ms on GPU FP16), and 1x40x100 sliding windows for Kumo-Anomaly across 192 DPM-Solver++ diffusion steps on ANE (64 KB IOAccelerator, 0 B swap).
+Static tensor scopes: 1x7x96 multivariate context to 1x7x24 forecast horizon for Kumo-Forecast 1.2 (44 forecasts/s on ANE, 0 B swap; 84 forecasts/s at 11.9 ms on GPU FP16), and 1x40x100 sliding windows for Kumo-Anomaly (50.1 ms per denoiser step on ANE, 64 KB IOAccelerator, 0 B swap; full buoy anomaly scoring executes 192 sequential ANE steps).
 
 <details>
 <summary>Full FP32 reference-parity GPU builds (both models at 1.0000000 cosine)</summary>
@@ -81,7 +81,7 @@ Both Kumo models were evaluated end-to-end on continuous 7-channel NOAA NDBC Buo
 
 ### 24-hour multivariate telemetry forecast: Kumo-Forecast 1.2 (100% ANE)
 
-On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Apple Neural Engine, matching PyTorch FP32 at 1.000000 cosine and 103.4 to 105.7 dB SNR across all channels while holding 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE against real buoy measurements.
+On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Apple Neural Engine, matching PyTorch FP32 at 1.000000 cosine and 0.0014 to 0.0017 normalized MAE (103.4 to 105.7 dB un-demeaned physical-unit SNR; 49.97 dB zero-mean synthetic SNR) while holding 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE against real buoy measurements.
 
 <p align="center">
   <img src="./assets/showcase-kumo-forecast-milton-ane.png" width="100%" alt="Live Kumo-Forecast 1.2.0 Core AI FP16 ANE 24-hour forecast on real NOAA Buoy 42036 Hurricane Milton telemetry vs PyTorch FP32">
@@ -89,7 +89,7 @@ On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Ap
 
 ### Zero-shot diffusion anomaly detection: Kumo-Anomaly (100% ANE)
 
-Kumo-Anomaly executes 192 DPM-Solver++ steps on 100% ANE (1 fused ANE region, 49.86 ms p10), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
+Kumo-Anomaly executes 192 sequential DPM-Solver++ denoiser steps on 100% ANE (1 fused ANE region, 49.86 ms p10 per step), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
 
 <p align="center">
   <img src="./assets/showcase-kumo-anomaly-milton-ane.png" width="100%" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on NOAA Buoy 42036">

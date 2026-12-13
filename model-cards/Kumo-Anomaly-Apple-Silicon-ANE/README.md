@@ -19,7 +19,7 @@ tags:
 
 # Kumo-Anomaly on Apple Silicon (Core AI)
 
-Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly), a 2.44M parameter diff_TSDiffuser time-series anomaly diffusion model over 1x40x100 windows. Runs 100% on the 16-core Apple Neural Engine with 0% GPU usage at 50.13 ms median latency, executing 2.26x faster than the M3 Max 40-core GPU in FP16 and 2.07x faster than GPU FP32.
+Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly), a 2.44M parameter diff_TSDiffuser time-series anomaly diffusion model over 1x40x100 windows. Runs 100% on the 16-core Apple Neural Engine with 0% GPU usage at 50.13 ms median per denoiser step, executing 2.26x faster than the M3 Max 40-core GPU in FP16 and 2.07x faster than GPU FP32.
 
 <img src="./assets/showcase-kumo-anomaly-milton-ane.png" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on real NOAA Buoy 42036" />
 
@@ -36,13 +36,13 @@ Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/
 
 Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) across 4,000 output elements and verified against an independent IEEE-754 double-precision FP64 oracle.
 
-| Variant | Size (MB) | Median (ms) | FP64 cosine | SNR (dB) |
+| Variant | Size (MB) | Median/step (ms) | FP64 cosine | SNR (dB) |
 | --- | ---: | ---: | ---: | ---: |
 | Core AI ANE FP16 | 6.02 | 50.13 | 0.999906 | 37.16 |
 | Core AI GPU FP16 | 4.83 | 113.27 | 0.999992 | 48.03 |
 | Core AI GPU FP32 | 9.44 | 103.98 | 1.000000 | 115.19 |
 
-The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms, 64 KB IOAccelerator, and 0 B swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, rising from a 0.42 baseline to a 0.8105 peak on 2024-10-09 22:00 UTC (998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
+The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms per denoiser step, 64 KB IOAccelerator, and 0 B swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 sequential DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, rising from a 0.42 baseline to a 0.8105 peak on 2024-10-09 22:00 UTC (998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
 
 ## Quickstart
 

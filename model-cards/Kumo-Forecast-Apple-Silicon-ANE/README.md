@@ -40,7 +40,7 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) for
 | Core AI GPU FP32 | 1,252.7 | 12.21 | 1.000000 | 118.97 |
 | Core AI GPU LUT8 | 317.8 | 54.78 | 0.999954 | 40.25 |
 
-Best-case p10 latency is 21.28 ms on 100% ANE with 0 B swap, 11.51 ms on GPU FP16 with 6.2 MB IOAccelerator, and 11.57 ms on GPU FP32 with 9.4 MB IOAccelerator. On continuous real NOAA Buoy 42036 telemetry offshore West Tampa during Hurricane Milton, ANE FP16 finishes in 18.5 to 20.8 ms at 1.000000 cosine and 103.4 to 105.7 dB SNR vs PyTorch FP32, with 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE vs real buoy ground truth.
+Best-case p10 latency is 21.28 ms on 100% ANE with 0 B swap, 11.51 ms on GPU FP16 with 6.2 MB IOAccelerator, and 11.57 ms on GPU FP32 with 9.4 MB IOAccelerator. On continuous real NOAA Buoy 42036 telemetry offshore West Tampa during Hurricane Milton, ANE FP16 finishes in 18.5 to 20.8 ms at 1.000000 cosine and 0.0014 to 0.0017 normalized MAE (103.4 to 105.7 dB un-demeaned physical-unit SNR; 49.97 dB zero-mean synthetic SNR), with 1.74 hPa diurnal and 3.08 hPa hurricane-approach barometric pressure MAE vs real buoy ground truth.
 
 <img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 <img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
