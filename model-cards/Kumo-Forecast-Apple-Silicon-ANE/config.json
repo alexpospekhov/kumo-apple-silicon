@@ -1,0 +1,13 @@
+{
+  "architectures": ["BackboneLFPlusCRS"],
+  "model_type": "kumo-forecast",
+  "base_model": "nvidia/Kumo-Forecast",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters": 313380000,
+  "input_shape": [1, 7, 96],
+  "output_shape": [1, 7, 24],
+  "preferred_compute": "neural-engine",
+  "ane_regions": 1,
+  "license": "apache-2.0"
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img">
+  <title>NVIDIA Kumo on Apple Neural Engine</title>
+  <desc>Kumo-Forecast 1.2 and Kumo-Anomaly multivariate time-series models at 100% ANE, 0% GPU.</desc>
+  <rect x="1" y="1" width="1198" height="388" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48.0" y="34.0" width="272.0" height="32.0" rx="16.0" fill="#12261e" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="184.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#3fb950" text-anchor="middle">2 KUMO TIME-SERIES PORTS</text>
+  <rect x="334.0" y="34.0" width="274.0" height="32.0" rx="16.0" fill="#122138" stroke="#58a6ff" stroke-width="1.2"/>
+  <text x="471.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#58a6ff" text-anchor="middle">100% APPLE NEURAL ENGINE</text>
+  <rect x="622.0" y="34.0" width="218.0" height="32.0" rx="16.0" fill="#2b2111" stroke="#d29922" stroke-width="1.2"/>
+  <text x="731.0" y="55.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#d29922" text-anchor="middle">0% GPU · 0 PICKLE</text>
+  <text x="48.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#e6edf3" text-anchor="start">NVIDIA Kumo on Apple Neural Engine</text>
+  <text x="48.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#8b949e" text-anchor="start">Kumo-Forecast 1.2 and Kumo-Anomaly multivariate time-series models at 100% ANE, 0% GPU.</text>
+  <rect x="48" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="48" y="192" width="6" height="120" rx="3" fill="#3fb950"/>
+  <text x="70.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#3fb950" text-anchor="start">KUMO-FORECAST 1.2</text>
+  <text x="70.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">22.7 ms · 628 MB</text>
+  <text x="70.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">44 forecasts/s · cos 0.999995</text>
+  <rect x="422" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="422" y="192" width="6" height="120" rx="3" fill="#58a6ff"/>
+  <text x="444.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#58a6ff" text-anchor="start">KUMO-ANOMALY DIFFUSION</text>
+  <text x="444.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">50.1 ms · 6.0 MB</text>
+  <text x="444.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">192 DPM++ steps · 56.2 dB</text>
+  <rect x="796" y="192" width="354" height="120" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="796" y="192" width="6" height="120" rx="3" fill="#d29922"/>
+  <text x="818.0" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#d29922" text-anchor="start">NOAA BUOY 42036 TEST</text>
+  <text x="818.0" y="264.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="start">1.74 hPa MAE</text>
+  <text x="818.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8b949e" text-anchor="start">Exact Milton 998.8 hPa peak</text>
+  <rect x="48" y="330" width="1104" height="36" rx="10" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <circle cx="72" cy="348" r="6" fill="#3fb950"/>
+  <text x="86.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">Core AI ANE FP16: 0% Metal GPU contention</text>
+  <circle cx="474" cy="348" r="6" fill="#58a6ff"/>
+  <text x="488.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">Core AI GPU FP32: 115.2-119.0 dB oracle builds</text>
+  <circle cx="906" cy="348" r="6" fill="#d29922"/>
+  <text x="920.0" y="354.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">FP64 cos &gt;= 0.9999</text>
+</svg>

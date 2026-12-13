@@ -1,0 +1,12 @@
+{
+  "architectures": ["diff_TSDiffuser"],
+  "model_type": "kumo-anomaly",
+  "base_model": "nvidia/Kumo-Anomaly",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters": 2440000,
+  "window_shape": [1, 40, 100],
+  "preferred_compute": "neural-engine",
+  "ane_regions": 1,
+  "license": "apache-2.0"
+}
