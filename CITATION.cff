@@ -11,6 +11,20 @@ url: "https://github.com/alexpospekhov/kumo-apple-silicon"
 license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-13"
+doi: "10.5281/zenodo.25154479"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25154479"
+    description: "Zenodo archive of v1.0.0 source code"
+  - type: doi
+    value: "10.5281/zenodo.25154478"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.57967/hf/12399"
+    description: "Hugging Face weights: Kumo-Forecast-Apple-Silicon-ANE"
+  - type: doi
+    value: "10.57967/hf/12400"
+    description: "Hugging Face weights: Kumo-Anomaly-Apple-Silicon-ANE"
 keywords:
   - apple-silicon
   - apple-neural-engine
