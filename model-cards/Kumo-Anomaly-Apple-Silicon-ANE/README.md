@@ -15,9 +15,17 @@ tags:
   - time-series
   - anomaly-detection
   - diffusion
+thumbnail: https://huggingface.co/alexpospekhov/Kumo-Anomaly-Apple-Silicon-ANE/resolve/main/assets/showcase-kumo-anomaly-milton-ane.png
 ---
 
 # Kumo-Anomaly on Apple Silicon (Core AI)
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/kumo-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-kumo-on-apple-neural-engine-6b1e41427e2c851c14d978ee">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/Kumo-Anomaly">Base Model</a> |
+  <a href="https://huggingface.co/papers/2610.12754">Paper (arXiv:2610.12754)</a>
+</p>
 
 Native Apple Core AI conversion of [nvidia/Kumo-Anomaly](https://huggingface.co/nvidia/Kumo-Anomaly), a 2.44M parameter diff_TSDiffuser time-series anomaly diffusion model over 1x40x100 windows. Runs 100% on the 16-core Apple Neural Engine with 0% GPU usage at 50.13 ms median per denoiser step, executing 2.26x faster than the M3 Max 40-core GPU in FP16 and 2.07x faster than GPU FP32.
 
@@ -42,7 +50,7 @@ Recorded synchronously on Apple M3 Max (48 GB unified memory, macOS 27.3 RC) acr
 | Core AI GPU FP16 | 4.83 | 113.27 | 0.999992 | 48.03 |
 | Core AI GPU FP32 | 9.44 | 103.98 | 1.000000 | 115.19 |
 
-The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms per denoiser step, 64 KB IOAccelerator, and 0 B swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 sequential DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, rising from a 0.42 baseline to a 0.8105 peak on 2024-10-09 22:00 UTC (998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
+The ANE variant compiles into 1 fused ANE region with p10 latency 49.86 ms per denoiser step (50.13 ms median, 37.16 dB synthetic single-step SNR), 64 KB IOAccelerator, and 16 KB graphics swap. On continuous 7-channel NOAA Buoy 42036 telemetry during Hurricane Milton across 192 sequential DPM-Solver++ steps, ANE matches PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR, rising from a 0.42 baseline to a 0.8105 peak on 2024-10-09 22:00 UTC (998.8 hPa, 25.7 m/s gusts, 4.90 m waves at peak hour; storm wave peak 5.48 m one hour later) before recovering to 0.38.
 
 ## Quickstart
 

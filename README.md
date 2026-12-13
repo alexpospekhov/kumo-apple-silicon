@@ -37,7 +37,7 @@ All measurements were recorded synchronously on one MacBook Pro (Mac15,9, Apple 
 | [Kumo-Forecast 1.2](./model-cards/Kumo-Forecast-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 627.5 | 22.7 ms | 0.999995 |
 | [Kumo-Anomaly](./model-cards/Kumo-Anomaly-Apple-Silicon-ANE/README.md) | Core AI ANE FP16 | 6.0 | 50.1 ms/step | 0.999906 |
 
-Static tensor scopes: 1x7x96 multivariate context to 1x7x24 forecast horizon for Kumo-Forecast 1.2 (44 forecasts/s on ANE, 0 B swap; 84 forecasts/s at 11.9 ms on GPU FP16), and 1x40x100 sliding windows for Kumo-Anomaly (50.1 ms per denoiser step on ANE, 64 KB IOAccelerator, 0 B swap; full buoy anomaly scoring executes 192 sequential ANE steps).
+Static tensor scopes: 1x7x96 multivariate context to 1x7x24 forecast horizon for Kumo-Forecast 1.2 (44 forecasts/s on ANE, 0 B swap; 84 forecasts/s at 11.9 ms on GPU FP16), and 1x40x100 sliding windows for Kumo-Anomaly (50.1 ms per denoiser step on ANE, 64 KB IOAccelerator, 16 KB graphics swap; full buoy anomaly scoring executes 192 sequential ANE steps; single-step synthetic SNR is 37.16 dB while the 192-step real buoy anomaly curve reaches 56.21 dB).
 
 <details>
 <summary>Full FP32 reference-parity GPU builds (both models at 1.0000000 cosine)</summary>
@@ -89,7 +89,7 @@ On live Buoy 42036 windows, Kumo-Forecast 1.2 runs in 18.5 to 20.8 ms on 100% Ap
 
 ### Zero-shot diffusion anomaly detection: Kumo-Anomaly (100% ANE)
 
-Kumo-Anomaly executes 192 sequential DPM-Solver++ denoiser steps on 100% ANE (1 fused ANE region, 49.86 ms p10 per step), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 5.48 m waves) before recovering to 0.38.
+Kumo-Anomaly executes 192 sequential DPM-Solver++ denoiser steps on 100% ANE (1 fused ANE region, 49.86 ms p10 per step), matching PyTorch FP32 at 0.999999 cosine and 56.21 dB SNR. Anomaly scores rise from a 0.42 baseline to a 0.8105 peak on the exact hour of Hurricane Milton's minimum barometric pressure (2024-10-09 22:00 UTC, 998.8 hPa, 25.7 m/s gusts, 4.90 m waves at peak hour; storm wave peak 5.48 m one hour later) before recovering to 0.38.
 
 <p align="center">
   <img src="./assets/showcase-kumo-anomaly-milton-ane.png" width="100%" alt="Live Kumo-Anomaly Core AI FP16 ANE zero-shot diffusion anomaly detection peaking at exact Hurricane Milton minimum pressure on NOAA Buoy 42036">
